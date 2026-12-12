@@ -1,184 +1,580 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Art of tea</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-        <style>
-            .header {
-                background-color: #EFE6D5;
-                padding: 10px;
-                text-align: left;
-                color: #2c2925;
-                font-family: 'Cormorant Garamond', Georgia, serif;
-                font-size: 14px;
-                display: flex;
-                gap: 10px;
-                border-bottom: 1px solid #ddcfb4;
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art of tea — Каталог та кошик</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #FAF6F0;
+            --bg-sand: #EFE6D5;
+            --bg-card: #FDFBF7;
+            --accent-sage: #A8B5A2;
+            --accent-terracotta: #A65E46;
+            --text-brown: #4A3525;
+            --text-muted: #6E5847;
+            --border-soft: #d3c6ad;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: var(--bg-page);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-brown);
+            font-size: 16px;
+            margin: 0;
+        }
+        .header {
+            background-color: var(--bg-sand);
+            padding: 12px 24px;
+            color: #2c2925;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid #ddcfb4;
+        }
+        .logo {
+            background-color: #57452a;
+            color: var(--bg-sand);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-family: 'Noto Serif SC', serif;
+            letter-spacing: 1px;
+        }
+        .page-intro {
+            text-align: center;
+            padding: 28px 16px 12px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .page-intro h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 36px;
+            margin: 0 0 10px;
+            color: var(--text-brown);
+        }
+        .page-intro p {
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin: 0;
+        }
+        .main-layout {
+            max-width: 1320px;
+            margin: 24px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 370px;
+            gap: 28px;
+            align-items: start;
+        }
+        @media (max-width: 960px) {
+            .main-layout {
+                grid-template-columns: 1fr;
             }
-            .logo {
-                background-color: #57452a;
-                color: #EFE6D5;
-                padding: 5px 10px;
-                border-radius: 100%;
-                text-align: center;
-                font-size: 18px;
-                font-family: 'Noto Serif SC', serif;
-            }
-            .body {
-                background-color: #FAF6F0;
-                font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-                color: #4A3525;
-                font-size: 16px;
-                margin: 0;
-            }
-            
-            .h {
-                height: 30px;
-               font-family: 'Cormorant Garamond', Georgia, serif;
-                color: #4A3525;
-
-                text-align: center;
-            }
-            .items {
-                background: #EFE6D5;
-                border: 1px solid #d3c6ad;
-                border-radius: 16px;
-                overflow: hidden;
-                padding: 16px;
-                display: flex;
-                flex-direction: column;
-                transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-                }
-            .tea-card:hover {
-                transform: translateY(-4px);
-                border-color: var(--accent-terracotta);
-                box-shadow: 0 12px 28px rgba(74, 53, 37, 0.08);
-                }
-            .products-grid {
-                    display: grid;
-                    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-                    gap: 1.75rem;
-                    }
-            
-        </style>
-    </head>
-    <body class = "body">
-        <header class="header">
-            <span class = "logo"><br>茶道</span>
-            <div></div>
-            <h4 style = "font-size: 20px;"><i>Art of tea</i></h4>
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--bg-sand);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-terracotta);
+            box-shadow: 0 12px 28px rgba(74, 53, 37, 0.08);
+        }
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            background-color: var(--bg-card);
+            margin-bottom: 12px;
+        }
+        .item-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #2c2925;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .price__currency {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-brown);
+        }
+        .details-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .counter-wrapper {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .items__control {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            user-select: none;
+            transition: background-color 0.15s;
+        }
+        .items__control:hover {
+            background-color: #e4d7c1;
+        }
+        .items__current {
+            min-width: 32px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .btn-cart {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--text-brown);
+            background-color: var(--text-brown);
+            color: var(--bg-page);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .btn-cart:hover {
+            background-color: var(--accent-terracotta);
+            border-color: var(--accent-terracotta);
+        }
+        .cart-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 20px;
+            position: sticky;
+            top: 20px;
+            box-shadow: 0 8px 24px rgba(74, 53, 37, 0.05);
+        }
+        .cart-box h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 26px;
+            margin: 0 0 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .cart-box h2 span {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 16px;
+            color: var(--accent-terracotta);
+        }
+        .cart-empty-msg {
+            background-color: var(--bg-sand);
+            color: var(--text-muted);
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+        .cart-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .cart-item {
+            background: var(--bg-page);
+            border: 1px solid #e5dac6;
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .cart-item__top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .cart-item__img img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border-soft);
+        }
+        .cart-item__desc {
+            flex: 1;
+        }
+        .cart-item__title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 17px;
+            line-height: 1.2;
+            font-weight: 700;
+            color: var(--text-brown);
+            margin-bottom: 4px;
+        }
+        .cart-item__weight {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        .cart-item__details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .items--small .items__control {
+            width: 26px;
+            height: 26px;
+            font-size: 13px;
+        }
+        .items--small .items__current {
+            min-width: 26px;
+            font-size: 13px;
+        }
+        .cart-item__details .price__currency {
+            font-size: 15px;
+            color: var(--accent-terracotta);
+        }
+        .cart-total {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+            font-size: 16px;
+        }
+        .cart-total p {
+            display: flex;
+            justify-content: space-between;
+            margin: 6px 0;
+        }
+        .total-price {
+            font-weight: 700;
+            color: var(--accent-terracotta);
+            font-size: 19px;
+        }
+        .order-form {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+        }
+        .order-form h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 20px;
+            margin: 0 0 10px;
+        }
+        .order-form input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            background: var(--bg-page);
+            font-family: inherit;
+            margin-bottom: 10px;
+            color: var(--text-brown);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <span class="logo">茶道</span>
+        <h4><i>Art of tea</i></h4>
+    </header>
+    <div class="page-intro">
+        <h1><b><i>Каталог китайського чаю</i></b></h1>
+        <p>Оберіть бажану кількість упаковок. Кожен сорт супроводжується інструкцією з проливного заварювання від наших чайних майстрів.</p>
+    </div>
+    <main class="main-layout">
+        <section class="products-grid">
+            <div class="card" data-id="01">
+                <div>
+                    <img class="product-img" src="5249414526912899665.jpg" alt="Чай Те Гуань Інь Zhong Min Hong Tai 125 г">
+                    <span class="item-title">Чай <i>Те Гуань Інь</i> Zhong Min Hong Tai</span>
+                    <div class="card-meta">
+                    <span data-items-in-box></span>
+                    <span class="price__weight"></span>
+                    <br>
+                    <p>китайський світлий улун із повіту Аньсі провінції Фуцзянь, представлений весняним збором 2026 року. Чай виготовлений із добірного листя часткової ферментації, скрученого в компактні зелені вузлики. Вирізняється виразним квітковим ароматом із нотами бузку та лугових трав, м'яким маслянистим смаком із медовою солодкістю й делікатною ягідною кислинкою. Прозорий золотисто-салатовий настій залишає тривалий квітково-ягідний післясмак із ніжними ванільними відтінками.<b>125 г</b></p>
+                    <br>
+                    </div>
+                </div>
+                <div>
+                    <div class="details-wrapper">
+                        <div class="counter-wrapper">
+                   <div class="items__control" data-action="minus">-</div>
+                  <div class="items__current" data-counter>1</div>
+               <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price">
+                            <div class="price__currency">320 грн.</div>
+                        </div>
+                    </div>
+                    <button data-cart type="button" class="btn-cart">+ у кошик</button>
+                </div>
             </div>
-        </header>
-        <div class = "h">
-            <h1><b><i>Каталог китайського чаю</i></b></h1>
-        </div>
-        <br>
-        <div>
-            <p style = "text-align: center;">Оберіть бажану вагу фасування. Кожен сорт супроводжується інструкцією з <br> проливного заварювання від наших чайних майстрів.</p>
-        </div>
-        <div class = "details-wrapper">
-        <div class = "products-grid">
-        <div class = "items tea-card:hover">
-            <span class = "item_title">Чай Те Гуань Інь Zhong Min Hong Tai 125 г</span>
-            <br>
-            <img src="5249414526912899665.jpg" alt="Чай Те Гуань Інь Zhong Min Hong Tai 125 г" >
-            <br>
-            <div class = "items counter-wrapper">
-            <div class = "items_control" data-action="minus" >-</div>
-            <div class = "items_current" data-counter>0</div>
-            <div class = "items_control" data-action="plus">+</div>
-        </div></div>
-        <div class = "items tea-card:hover">
-        <span class = "item_title">Чай Шу Пуер Mengku Rongshi Mu Ye Chun Гунтін (Палацовий) 2016 року 400 г</span>
-        <br>
-        <img src="5249414526912899666.jpg" alt="Чай Те Гуань Інь Zhong Min Hong Tai 125 г" >
-        <br>
-        <div class = "items counter-wrapper">
-            <div class = "items_control" data-action="minus" >-</div>
-            <div class = "items_current" data-counter>0</div>
-            <div class = "items_control" data-action="plus">+</div>
-        </div></div>
-      <div class = "items tea-card:hover">
-            <span class = "item_title">Чай червоний Чжен Шань Сяо Чжун Zhong Min Hong Tai 125 г</span>
-            <br>
-            <img src="5249414526912899667.jpg" alt="Чай Те Гуань Інь Zhong Min Hong Tai 125 г" >
-            <br>
-        <div class = "items counter-wrapper">
-            <div class = "items_control" data-action="minus" >-</div>
-            <div class = "items_current" data-counter>0</div>
-            <div class = "items_control" data-action="plus">+</div>
-        </div></div>
-        <div class = "items tea-card:hover">
-        <span class = "item_title">Червоний чай Лапсанг Сушонг Lepinlecha 125 г</span>
-        <br>
-            <img src="5249414526912899668.jpg" alt="Чай Те Гуань Інь Zhong Min Hong Tai 125 г" >
-            <br>
-        <div class = "items counter-wrapper">
-            <div class = "items_control" data-action="minus" >-</div>
-            <div class = "items_current" data-counter>0</div>
-            <div class = "items_control" data-action="plus">+</div>
-        </div></div>
-        <div class = "items tea-card:hover">
-            <span class = "item_title">Чай Шен Пуер Сягуань Золота стрічка 2017 року 100 г</span>
-            <br>
-            <img src="5249414526912899669.jpg" alt="Чай Те Гуань Інь Zhong Min Hong Tai 125 г" >
-            <br>
-        <div class = "items counter-wrapper">
-            <div class = "items_control" data-action="minus" >-</div>
-            <div class = "items_current" data-counter>0</div>
-            <div class = "items_control" data-action="plus">+</div>
-        </div></div>
-        <div class = "items tea-card:hover">
-        <span class = "item_title">Чай Шу Пуер Хайвань Лао Тун Чжі 908 131 2013 року 200 г</span>
-        <br>
-            <img src="5249414526912899670.jpg" alt="Чай Те Гуань Інь Zhong Min Hong Tai 125 г" >
-            <br>
-        <div class = "items counter-wrapper">
-            <div class = "items_control" data-action="minus" >-</div>
-            <div class = "items_current" data-counter>0</div>
-            <div class = "items_control" data-action="plus">+</div>
-        </div></div>
-       <div class = "items tea-card:hover">
-            <span class = "item_title">Чай Да Хун Пао Zhong Min Hong Tai 100 г</span>
-            <br>
-            <img src="5249414526912899671.jpg" alt="Чай Те Гуань Інь Zhong Min Hong Tai 125 г" >
-            <br>
-        <div class = "items counter-wrapper">
-            <div class = "items_control" data-action="minus" >-</div>
-            <div class = "items_current" data-counter>0</div>
-            <div class = "items_control" data-action="plus">+</div>
-        </div></div>
-        <div class = "items tea-card:hover">
-        <span class = "item_title">Червоний чай Кімун Lepinlecha 150 г</span>
-        <br>
-            <img src="5249414526912899672.jpg" alt="Чай Те Гуань Інь Zhong Min Hong Tai 125 г" >
-            <br>
-        <div class = "items counter-wrapper">
-            <div class = "items_control" data-action="minus" >-</div>
-            <div class = "items_current" data-counter>0</div>
-            <div class = "items_control" data-action="plus">+</div>
-        </div></div>
-        </div>
-        </div>
+            <div class="card" data-id="02">
+                <div>
+                    <img class="product-img" src="5249414526912899666.jpg" alt="Чай Шу Пуер Mengku Rongshi Mu Ye Chun">
+                    <span class="item-title">Чай <i>Шу Пуер</i> Mengku Rongshi Mu Ye Chun Гунтін 2016 р.</span>
+                    <div class="card-meta">
+                        <span data-items-in-box></span>
+                        <span class="price__weight"></span>
+                        <br>
+                    <p>Пресований китайський ферментований чай із провінції Юньнань від виробника Mengku Rongshi (Менку Жунші). Млинець виготовлений із дрібного чайного листя та бруньок категорій Гунтін і Те Цзі, помітних за золотистими вкрапленнями. Чай має насичений червонувато-каштановий настій, густу оксамитову текстуру, деревно-солодкий аромат і м’який смак із медовими та вершковими відтінками.<b>400 г</b></p>
+                    <br>
+                    </div>
+                </div>
+                <div>
+                    <div class="details-wrapper">
+                        <div class="counter-wrapper">
+                        <div class="items__control" data-action="minus">-</div>
+                        <div class="items__current" data-counter>1</div>
+                     <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price">
+                    <div class="price__currency">680 грн.</div>
+                        </div>
+                    </div>
+                    <button data-cart type="button" class="btn-cart">+ у кошик</button>
+                </div>
+            </div>
+            <div class="card" data-id="03">
+                <div>
+                    <img class="product-img" src="5249414526912899667.jpg" alt="Чай червоний Чжен Шань Сяо Чжун">
+                    <span class="item-title"><i>Чай червоний</i> Чжен Шань Сяо Чжун Zhong Min Hong Tai</span>
+                    <div class="card-meta">
+                    <span data-items-in-box></span>
+                    <span class="price__weight"></span>
+                    <br>
+                    <p>Китайський листовий червоний чай із провінції Фуцзянь, представлений весняним збором 2026 року. Має поздовжньо скручене темно-коричневе листя, насичений медово-горіховий аромат із делікатною димністю та м'який округлий смак із нотами сухофруктів, карамелі, какао й трюфельними відтінками. Прозорий темно-бурштиновий настій із бордовими переливами залишає тривалий солодкуватий післясмак із легкою терпкістю.<b>125 г</b></p>
+                    <br>
+                    </div>
+                </div>
+                <div>
+                    <div class="details-wrapper">
+                    <div class="counter-wrapper">
+                    <div class="items__control" data-action="minus">-</div>
+                        <div class="items__current" data-counter>1</div>
+                    <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price">
+                            <div class="price__currency">290 грн.</div>
+                        </div>
+                    </div>
+                    <button data-cart type="button" class="btn-cart">+ у кошик</button>
+                </div>
+            </div>
+            <div class="card" data-id="04">
+                <div>
+                    <img class="product-img" src="5249414526912899668.jpg" alt="Червоний чай Лапсанг Сушонг Lepinlecha">
+                    <span class="item-title"><i>Червоний чай</i> Лапсанг Сушонг Lepinlecha</span>
+                    <div class="card-meta">
+                        <span data-items-in-box></span>
+                        <span class="price__weight"></span>
+                        <br>
+                    <p>Знаменитий чай із виразним димним ароматом, оксамитовим смаком і солодкуватим фруктовим післясмаком. У його насиченому червоно-бурштиновому настої поєднуються відтінки деревного димку, какао, чорносливу, карамелі та підсмаженої житньої скоринки.<b>125 г</b></p>
+                    <br>
+                    </div>
+                </div>
+                <div>
+                    <div class="details-wrapper">
+                        <div class="counter-wrapper">
+                            <div class="items__control" data-action="minus">-</div>
+                            <div class="items__current" data-counter>1</div>
+                            <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price">
+                            <div class="price__currency">310 грн.</div>
+                        </div>
+                    </div>
+                    <button data-cart type="button" class="btn-cart">+ у кошик</button>
+                </div>
+            </div>
+            <div class="card" data-id="05">
+                <div>
+                    <img class="product-img" src="5249414526912899669.jpg" alt="Чай Шен Пуер Сягуань Золота стрічка">
+                    <span class="item-title">Чай <i>Шен Пуер</i> Сягуань Золота стрічка 2017 року</span>
+                    <div class="card-meta">
+                        <span data-items-in-box></span>
+                        <span class="price__weight"></span>
+                        <br>
+                    <p>Витриманий китайський шен пуер із провінції Юньнань, виготовлений фабрикою Xiaguan та спресований у традиційну форму точа. Вирізняється солодкуватим ягідно-деревним ароматом, багатогранним смаком із нотами родзинок, сухофруктів і легкою камфорною свіжістю. Прозорий бурштиновий настій має характерну терпкість, яка поступово переходить у тривалий медово-солодкуватий післясмак.<b>125 г</b></p>
+                    <br>
+                    </div>
+                </div>
+                <div>
+                    <div class="details-wrapper">
+                        <div class="counter-wrapper">
+                            <div class="items__control" data-action="minus">-</div>
+                            <div class="items__current" data-counter>1</div>
+                            <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price">
+                            <div class="price__currency">340 грн.</div>
+                        </div>
+                    </div>
+                    <button data-cart type="button" class="btn-cart">+ у кошик</button>
+                </div>
+            </div>
+
+            <div class="card" data-id="06">
+                <div>
+                    <img class="product-img" src="5249414526912899670.jpg" alt="Чай Шу Пуер Хайвань Лао Тун Чжі">
+                    <span class="item-title">Чай <i>Шу Пуер</i> Хайвань Лао Тун Чжі 908 131 2013 року</span>
+                    <div class="card-meta">
+                        <span data-items-in-box></span>
+                        <span class="price__weight"></span>
+                        <br>
+                    <p>Пресований китайський постферментований чай із провінції Юньнань, виготовлений фабрикою Haiwan Tea Factory під брендом Lao Tong Zhi («Старий товариш»). Млинець вагою 200 г належить до фірмової рецептурної лінійки 908. Чай має насичений коричнево-рубіновий настій, м’який деревно-горіховий смак, делікатні земляні нюанси та легку фруктову солодкість у післясмаку. <b>300 г</b></p>
+                    <br>
+                    </div>
+                </div>
+                <div>
+                    <div class="details-wrapper">
+                        <div class="counter-wrapper">
+                            <div class="items__control" data-action="minus">-</div>
+                            <div class="items__current" data-counter>1</div>
+                            <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price">
+                            <div class="price__currency">520 грн.</div>
+                        </div>
+                    </div>
+                    <button data-cart type="button" class="btn-cart">+ у кошик</button>
+                </div>
+            </div>
+            <div class="card" data-id="07">
+                <div>
+                    <img class="product-img" src="5249414526912899671.jpg" alt="Чай Да Хун Пао Zhong Min Hong Tai">
+                    <span class="item-title">Чай <i>Да Хун Пао</i> Zhong Min Hong Tai</span>
+                    <div class="card-meta">
+                        <span data-items-in-box></span>
+                        <span class="price__weight"></span>
+                        <br>
+                    <p>Китайський темний листовий улун із регіону Уїшань провінції Фуцзянь, представлений весняним збором 2026 року. Вирізняється округлим, щільним смаком із природною солодкістю та делікатними відтінками прогрівання. Прозорий золотисто-бурштиновий настій залишає тривалий медово-фруктовий післясмак із легкою скельною мінеральністю.<b>300 г</b></p>
+                    <br>
+                    </div>
+                </div>
+                <div>
+                    <div class="details-wrapper">
+                        <div class="counter-wrapper">
+                            <div class="items__control" data-action="minus">-</div>
+                            <div class="items__current" data-counter>1</div>
+                        <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price">
+                            <div class="price__currency">380 грн.</div>
+                        </div>
+            </div>
+             <button data-cart type="button" class="btn-cart">+ у кошик</button>
+                </div>
+            </div>
+            <div class="card" data-id="08">
+                <div>
+                    <img class="product-img" src="5249414526912899672.jpg" alt="Червоний чай Кімун Lepinlecha">
+                    <span class="item-title"><i>Червоний чай</i> Кімун Lepinlecha</span>
+                    <div class="card-meta">
+                   <span data-items-in-box></span>
+                <span class="price__weight"></span>
+                <br>
+                    <p>знаменитий чай із провінції Аньхой, який цінують за витончений квітково-фруктовий аромат, м'який оксамитовий смак і природну медову солодкість. У його прозорому рубіново-червоному настої можуть розкриватися ноти стиглої сливи, яблука, сухофруктів, какао та легкої карамелі, а післясмак залишає приємну солодкість і делікатну терпкість.<b>150 г</b></p>
+                    <br>
+                    </div>
+                </div>
+                <div>
+                    <div class="details-wrapper">
+                        <div class="counter-wrapper">
+                    <div class="items__control" data-action="minus">-</div>
+                    <div class="items__current" data-counter>1</div>
+                    <div class="items__control" data-action="plus">+</div>
+                        </div>
+                        <div class="price">
+                        <div class="price__currency">330 грн.</div>
+                        </div>
+                    </div>
+                    <button data-cart type="button" class="btn-cart">+ у кошик</button>
+                </div>
+            </div>
+
+        </section>
+        <aside class="cart-box">
+            <h2>Ваше замовлення</h2>
+            <div data-cart-empty class="cart-empty-msg">
+                Кошик порожній
+            </div>
+            <div class="cart-wrapper"></div>
+
+            <div class="cart-total">
+                <p><span>До сплати:</span> <span class="total-price">0 грн.</span></p>
+            </div>
+
+            <form class="order-form">
+                <h3>Оформити замовлення</h3>
+                <button type="submit" class="btn-cart">Замовити</button>
+            </form>
+        </aside>
+    </main>
     <script>
         window.addEventListener('click', function (event) {
-
-        const action = event.target.dataset.action;
-        if (action !== 'plus' && action !== 'minus') return;
-
-        const counterWrapper = event.target.closest('.counter-wrapper');
-        if (!counterWrapper) return;
-        const counter = counterWrapper.querySelector('[data-counter]');
-        let currentValue = parseInt(counter.innerText, 10);
-
-        if (action === 'plus') {
-            counter.innerText = currentValue + 1;
-        } else if (action === 'minus' && currentValue > 0) {
-            counter.innerText = currentValue - 1;
-        }
-    });
-</script>
-    </body>
+            const action = event.target.dataset.action;
+            if (action !== 'plus' && action !== 'minus') return;
+            const counterWrapper = event.target.closest('.counter-wrapper');
+            if (!counterWrapper) return;
+            const counter = counterWrapper.querySelector('[data-counter]');
+            let currentValue = parseInt(counter.innerText, 10)
+            if (action === 'plus') {
+                counter.innerText = currentValue + 1;
+            } else if (action === 'minus') {
+                if (counterWrapper.closest('.cart-wrapper')) {
+                    if (currentValue > 1) {
+                        counter.innerText = currentValue - 1;
+                    } else {
+                        counterWrapper.closest('.cart-item').remove();
+                    }
+                } else if (currentValue > 1) {
+                    counter.innerText = currentValue - 1;
+                }
+            }
+        });
+    </script>
+    <script src="js_.js"></script>
+</body>
 </html>
