@@ -44,5 +44,16 @@ window.addEventListener('click', function (event) {
                 <!-- // Cart item -->
             `;
             cartWrapper.insertAdjacentHTML('beforeend', cartItemHTML);
+        if (event.target.dataset.action === 'plus'){
+            counter.innerText=++counter.innerText;
+        } 
+        if (event.target.closest('.card-wrapper')&& parseInt(counter.innerText)===1){
+            event.target.closest('.card-item').remove();
+        }
+        if (event.target.dataset.action === 'minus'){
+            const counterWrapper = event.target.closest('.counter-wrapper');
+            const counter=counterWrapper.querySelector('[data-counter]');
+            if(+counter.innerText>1) counter.innerText=--counter.innerText;
+        }
         }
     });
