@@ -1,4 +1,3 @@
-
 const cartWrapper = document.querySelector('.cart-wrapper');
 window.addEventListener('click', function (event) {
     if (event.target.hasAttribute('data-cart')) {
@@ -13,7 +12,11 @@ window.addEventListener('click', function (event) {
             counter: card.querySelector('[data-counter]').innerText,
         };
         console.log(productInfo);
-
+        const itemInCart = cartWrapper.querySelector(`[data-id="${productInfo.id}"]`);
+        if (itemInCart) {
+            const counterElement = itemInCart.querySelector('[data-counter]');
+            counterElement.innerText = parseInt(counterElement.innerText, 10) + parseInt(productInfo.counter, 10);
+        } else {
             const cartItemHTML = `
                 <!-- Cart item -->
                 <div class="cart-item" data-id="${productInfo.id}">
@@ -44,16 +47,35 @@ window.addEventListener('click', function (event) {
                 <!-- // Cart item -->
             `;
             cartWrapper.insertAdjacentHTML('beforeend', cartItemHTML);
-        if (event.target.dataset.action === 'plus'){
-            counter.innerText=++counter.innerText;
-        } 
-        if (event.target.closest('.card-wrapper')&& parseInt(counter.innerText)===1){
-            event.target.closest('.card-item').remove();
         }
-        if (event.target.dataset.action === 'minus'){
-            const counterWrapper = event.target.closest('.counter-wrapper');
-            const counter=counterWrapper.querySelector('[data-counter]');
-            if(+counter.innerText>1) counter.innerText=--counter.innerText;
+        card.querySelector('[data-counter]').innerText = '1';
+        toggleCartStatus();
+        calcCartPrice();
+    }
+    if (event.target.dataset.action === 'plus' || event.target.dataset.action === 'minus') {
+        if (event.target.closest('.cart-wrapper')) {
+            toggleCartStatus();
+            calcCartPrice();
         }
-        }
+    }
+});
+function toggleCartStatus() {
+    const cartEmptyBadge = document.querySelector('[data-cart-empty]');
+    if (cartWrapper.children.length > 0) {
+        cartEmptyBadge.style.display = 'none';
+    } else {
+        cartEmptyBadge.style.display = 'block';
+    }
+}
+function calcCartPrice() {
+    const cartItems = cartWrapper.querySelectorAll('.cart-item');
+    const totalPriceEl = document.querySelector('.total-price');
+    let totalPrice = 0;
+    cartItems.forEach(function (item) {
+        const amountEl = item.querySelector('[data-counter]');
+        const priceEl = item.querySelector('.price__currency');
+        const currentPrice = parseInt(amountEl.innerText, 10) * parseInt(priceEl.innerText, 10);
+        totalPrice += currentPrice;
     });
+    totalPriceEl.innerText = `${totalPrice} грн.`;
+}
